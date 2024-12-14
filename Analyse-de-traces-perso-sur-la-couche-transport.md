@@ -284,3 +284,5 @@ Cette analyse met en évidence le fonctionnement typique d’un échange DNS sur
 - Les différents types d’enregistrements DNS (CNAME, A, AAAA, SOA) montrent la diversité des données que DNS peut fournir.
 
 En utilisant **UDP**, DNS privilégie la rapidité et la simplicité pour répondre à la majorité des besoins de résolution de noms.
+
+[lien de la capture général ](https://github.com/mm-elmazani/Analyse-de-traces-perso-sur-la-couche-transport/blob/main/Screenshots%20UDP/conv%20g%C3%A9r%C3%A9nal.png)
