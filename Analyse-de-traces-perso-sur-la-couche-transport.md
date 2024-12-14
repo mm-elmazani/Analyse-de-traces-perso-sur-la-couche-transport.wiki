@@ -6,7 +6,7 @@ Ce rapport documente l'analyse d'une conversation TCP capturée avec Wireshark. 
 
 ## **Introduction**
 
-La conversation analysée utilise le port source **62164** sur la machine locale (**192.168.1.2**) pour se connecter au port destination **443** (HTTPS) de l’adresse **152.199.20.80**. Le protocole **TLSv1.2** est utilisé au-dessus de TCP pour sécuriser la communication.
+La conversation analysée utilise le filtre `**tcp.stream eq9**` et utilise le port source **62164** sur la machine locale (**192.168.1.2**) pour se connecter au port destination **443** (HTTPS) de l’adresse **152.199.20.80**. Le protocole **TLSv1.2** est utilisé au-dessus de TCP pour sécuriser la communication.
 
 ---
 
