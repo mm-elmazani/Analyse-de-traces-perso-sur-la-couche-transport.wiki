@@ -147,6 +147,13 @@ Cette analyse montre une conversation TCP complète :
 
 
 
+
+---
+
+
+
+
+
 # Analyse UDP : Rapport d'analyse réseau
 
 Ce rapport documente l'analyse d'une conversation UDP capturée avec Wireshark. La capture montre des échanges DNS, protocole utilisé pour la résolution de noms de domaine, via UDP sur le port 53.
