@@ -14,7 +14,7 @@ La conversation analysée utilise le filtre **`tcp.stream eq9`** et utilise le p
 
 Le processus de **three-way handshake** est réalisé en trois étapes :
 
-![three way handshake tcp stream eq9](https://github.com/user-attachments/assets/74ee45d8-0bca-4eb6-81c8-580ec0017a59)
+![Three-Way Handshake](https://github.com/user-attachments/assets/74ee45d8-0bca-4eb6-81c8-580ec0017a59)
 
 ### **Trame 1107 (SYN)**
 - **Source :** 192.168.1.2  
@@ -73,62 +73,8 @@ Le protocole utilisé au-dessus de TCP est **TLSv1.2**, permettant une communica
   - Le début de l’envoi de données chiffrées sous forme d’Application Data.
 
 ---
-## **3. Fermeture de la connexion : Four-Way Handshake**
 
-La fermeture d’une connexion TCP suit un processus en quatre étapes, appelé **Four-Way Handshake**. Ce mécanisme permet aux deux parties (client et serveur) de libérer proprement les ressources utilisées pour la session.
-
-![Fermeture de connexion](https://github.com/user-attachments/assets/75ccca5c-e945-40e8-8c1d-b97563be9fe4)
-
-### **Étapes observées dans la capture**
-
-1. **Trame 1123 : FIN (client)**  
-   - **Source :** 192.168.1.2  
-   - **Destination :** 152.199.20.80  
-   - **Flag TCP :** FIN, ACK  
-   - **Numéro de séquence (SEQ) :** 5001  
-   - **Numéro d'acquittement (ACK) :** 4001  
-   - **Description :**  
-     Le client indique qu’il a terminé d’envoyer des données en mettant le flag **FIN**.
-
-2. **Trame 1124 : ACK (serveur)**  
-   - **Source :** 152.199.20.80  
-   - **Destination :** 192.168.1.2  
-   - **Flag TCP :** ACK  
-   - **Numéro de séquence (SEQ) :** 4001  
-   - **Numéro d'acquittement (ACK) :** 5002  
-   - **Description :**  
-     Le serveur confirme la réception du message FIN du client.
-
-3. **Trame 1137 : FIN (serveur)**  
-   - **Source :** 152.199.20.80  
-   - **Destination :** 192.168.1.2  
-   - **Flag TCP :** FIN, ACK  
-   - **Numéro de séquence (SEQ) :** 4001  
-   - **Numéro d'acquittement (ACK) :** 5002  
-   - **Description :**  
-     Le serveur signale qu’il a terminé d’envoyer des données en envoyant un message FIN.
-
-4. **Trame 1138 : ACK (client)**  
-   - **Source :** 192.168.1.2  
-   - **Destination :** 152.199.20.80  
-   - **Flag TCP :** ACK  
-   - **Numéro de séquence (SEQ) :** 5002  
-   - **Numéro d'acquittement (ACK) :** 4002  
-   - **Description :**  
-     Le client acquitte la réception du FIN du serveur, complétant ainsi le processus de fermeture.
-
----
-
-### **Résumé de la fermeture**
-
-- **Trames impliquées :** 1123, 1124, 1137, 1138.  
-- **Protocole TCP :** La connexion est terminée de manière propre et ordonnée. Chaque côté signale la fin de ses transmissions avec un message FIN et reçoit une confirmation (ACK) de l’autre partie.
-- **Objectif :** Assurer que toutes les données ont bien été transmises et reçues avant de libérer les ressources réseau.
-
-
-
-
-## **4. Relation entre numéros de séquence, taille de segment et ACK**
+## **3. Relation entre numéros de séquence, taille de segment et ACK**
 
 ### **Principe général :**
 - Le **numéro de séquence (SEQ)** représente le premier octet de données dans un segment TCP.
@@ -146,14 +92,9 @@ Prenons un exemple d'évolution des numéros dans cette capture :
 
 Ce mécanisme assure la fiabilité et l'ordre des données transmises.
 
-
-
-
-
-
 ---
 
-## **5. Pourquoi TCP est utilisé**
+## **4. Pourquoi TCP est utilisé**
 
 TCP est le protocole sous-jacent à **HTTP/TLS**, car il offre plusieurs avantages adaptés aux besoins de cette application :
 
@@ -168,11 +109,67 @@ Pour ces raisons, TCP est préféré dans des cas comme les communications HTTPS
 
 ---
 
-### **Conclusion**
-Les modifications ont enrichi le rapport en répondant aux attentes :  
-- Une explication claire de la relation **SEQ-ACK-segment size**.
-- Une justification détaillée du choix de TCP comme protocole de transport.
+## **5. Fermeture de la connexion : Four-Way Handshake**
 
+La fermeture d’une connexion TCP suit un processus en quatre étapes, appelé **Four-Way Handshake**. Ce mécanisme permet aux deux parties (client et serveur) de libérer proprement les ressources utilisées pour la session.
+
+![Fermeture TCP](https://github.com/user-attachments/assets/75ccca5c-e945-40e8-8c1d-b97563be9fe4)
+
+### **Étapes observées dans la capture**
+
+1. **Trame 1137 : FIN (client)**  
+   - **Source :** 192.168.1.2  
+   - **Destination :** 152.199.20.80  
+   - **Flag TCP :** FIN, ACK  
+   - **Numéro de séquence (SEQ) :** 557  
+   - **Numéro d'acquittement (ACK) :** 4998  
+   - **Description :**  
+     Le client indique qu’il a terminé d’envoyer des données en mettant le flag **FIN**.
+
+2. **Trame 1138 : ACK (serveur)**  
+   - **Source :** 152.199.20.80  
+   - **Destination :** 192.168.1.2  
+   - **Flag TCP :** ACK  
+   - **Numéro de séquence (SEQ) :** 4998  
+   - **Numéro d'acquittement (ACK) :** 558  
+   - **Description :**  
+     Le serveur confirme la réception du message FIN du client.
+
+3. **Trame 1139 : FIN (serveur)**  
+   - **Source :** 152.199.20.80  
+   - **Destination :** 192.168.1.2  
+   - **Flag TCP :** FIN, ACK  
+   - **Numéro de séquence (SEQ) :** 4998  
+   - **Numéro d'acquittement (ACK) :** 558  
+   - **Description :**  
+     Le serveur signale qu’il a terminé d’envoyer des données en envoyant un message FIN.
+
+4. **Trame 1143 : ACK (client)**  
+   - **Source :** 192.168.1.2  
+   - **Destination :** 152.199.20.80  
+   - **Flag TCP :** ACK  
+   - **Numéro de séquence (SEQ) :** 558  
+   - **Numéro d'acquittement (ACK) :** 4999  
+   - **Description :**  
+     Le client acquitte la réception du FIN du serveur, complétant ainsi le processus de fermeture.
+
+---
+
+### **Résumé de la fermeture**
+
+- **Trames impliquées :** 1137, 1138, 1139, 1143.  
+- **Protocole TCP :** La connexion est terminée de manière propre et ordonnée. Chaque côté signale la fin de ses transmissions avec un message FIN et reçoit une confirmation (ACK) de l’autre partie.
+- **Objectif :** Assurer que toutes les données ont bien été transmises et reçues avant de libérer les ressources réseau.
+
+---
+
+### **Conclusion**
+Ce rapport détaille les principaux mécanismes du protocole TCP :  
+- L’établissement de la connexion avec le three-way handshake.  
+- La transmission fiable des données avec des numéros de séquence et des acquittements.  
+- Une fermeture propre grâce au four-way handshake.  
+
+Ces analyses mettent en lumière pourquoi TCP est utilisé pour des communications nécessitant fiabilité, ordre, et contrôle strict des flux, comme dans le cas des protocoles sécurisés tels que HTTPS.
 
 ---
 
