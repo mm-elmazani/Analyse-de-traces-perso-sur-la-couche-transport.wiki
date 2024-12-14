@@ -14,6 +14,8 @@ La conversation analysée utilise le port source **62164** sur la machine locale
 
 Le processus de **three-way handshake** est réalisé en trois étapes :
 
+![three way handshake tcp stream eq9](https://github.com/user-attachments/assets/74ee45d8-0bca-4eb6-81c8-580ec0017a59)
+
 ### **Trame 1107 (SYN)**
 - **Source :** 192.168.1.2  
 - **Destination :** 152.199.20.80  
@@ -52,6 +54,8 @@ L'ouverture de la connexion est complète après ces trois trames. Le client et 
 
 Le protocole utilisé au-dessus de TCP est **TLSv1.2**, permettant une communication sécurisée. Les principales étapes du handshake TLS sont observées dans la capture :
 
+![Handshake TLS](https://github.com/user-attachments/assets/f3999c06-a0dd-4494-a7ce-272108774b21)
+
 ### **Trame 1110 : Client Hello**
 - **Description :** Le client initie le handshake TLS.  
 - **Informations clés :**  
@@ -71,6 +75,9 @@ Le protocole utilisé au-dessus de TCP est **TLSv1.2**, permettant une communica
 ---
 
 ## **3. Analyse des trames 1123 à 1137 : Transition TLS vers fermeture**
+
+![Transition TLS vers fermeture](https://github.com/user-attachments/assets/d91440e1-6329-45a3-8933-ca176c01882d)
+
 
 Entre les trames **1123** et **1137**, on observe deux événements importants :
 
@@ -93,6 +100,8 @@ Ces trames marquent la fin de la communication via TLS et la transition vers la 
 ---
 
 ## **4. Fermeture de connexion : Four-Way Termination**
+
+![Fermeture de connexion](https://github.com/user-attachments/assets/e2ee7c4d-945c-41e3-b524-9087f1bacfc9)
 
 ### **Trame 1138 (FIN, ACK)**
 - **Source :** 192.168.1.2  
