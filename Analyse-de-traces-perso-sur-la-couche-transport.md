@@ -132,5 +132,5 @@ La connexion est proprement terminée après ces quatre trames.
 Cette analyse montre une conversation TCP complète :
 - [**Ouverture de connexion :**](https://github.com/mm-elmazani/Analyse-de-traces-perso-sur-la-couche-transport/blob/main/Screenshots/three%20way%20handshake%20tcp.stream%20eq9.png) Réalisée via le three-way handshake.  
 - [**Transfert sécurisé :**](https://github.com/mm-elmazani/Analyse-de-traces-perso-sur-la-couche-transport/blob/main/Screenshots/Handshake%20TLS.png) Réalisé via TLSv1.2, protégeant les données échangées.  
-- [**Transition TLS :**](https://github.com/mm-elmazani/Analyse-de-traces-perso-sur-la-couche-transport/blob/main/Screenshots/capture%20g%C3%A9n%C3%A9ral%20de%20la%20conv%20tcp.stream%20eq%209.png) La session sécurisée est terminée avec un message d’alerte TLS (`Close Notify`).  
+- [**Transition TLS :**](https://github.com/mm-elmazani/Analyse-de-traces-perso-sur-la-couche-transport/blob/main/Screenshots/Transition%20TLS%20vers%20fermeture.png).  
 - [**Fermeture de connexion :**](https://github.com/mm-elmazani/Analyse-de-traces-perso-sur-la-couche-transport/blob/main/Screenshots/Fermeture%20de%20connexion.png) Effectuée proprement via le four-way termination.
