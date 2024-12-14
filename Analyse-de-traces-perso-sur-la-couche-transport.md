@@ -77,6 +77,8 @@ Le protocole utilisé au-dessus de TCP est **TLSv1.2**, permettant une communica
 
 La fermeture d’une connexion TCP suit un processus en quatre étapes, appelé **Four-Way Handshake**. Ce mécanisme permet aux deux parties (client et serveur) de libérer proprement les ressources utilisées pour la session.
 
+![Fermeture de connexion](https://github.com/user-attachments/assets/75ccca5c-e945-40e8-8c1d-b97563be9fe4)
+
 ### **Étapes observées dans la capture**
 
 1. **Trame 1123 : FIN (client)**  
